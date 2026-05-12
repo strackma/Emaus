@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Servicio EMAUS SAIII</title>
+    <title>Ema¨²sSAIII: SERVICIO</title>
     
     <style>
         :root {
@@ -87,7 +87,7 @@
             margin: 0 auto 20px auto; /* Centrado del bloque en el contenedor */
             border: ;
             background-color: ;
-            /* Asegura que el contenido interno estÂ¨Â¦ centrado */
+            /* Asegura que el contenido interno est¨¦ centrado */
             display: flex;
             justify-content: center;
             align-items: center;
@@ -235,7 +235,6 @@
 
 <script>
     const APP_URL = 'https://script.google.com/macros/s/AKfycbxKhr5HKbP3tnFR1f_v8ISLOTS6-b_tPEPzvCubYanyCXSYMgbukkgKVXZNAoPoxQD-/exec';
-
     const form = document.getElementById('encuestaForm');
     const btn = document.getElementById('btnEnviar');
     const status = document.getElementById('status');
@@ -252,23 +251,21 @@
             comentario: document.getElementById('comentario').value
         };
 
-
-
         try {
             await fetch(APP_URL, {
                 method: 'POST',
                 mode: 'no-cors', 
-				headers: {
-                'Content-Type': 'text/plain' // Google Apps Script prefiere esto en modo no-cors
-            },
+                headers: {
+                    'Content-Type': 'text/plain' 
+                },
                 body: JSON.stringify(datos)
             });
 
+            // Con no-cors no podemos leer la respuesta, as¨ª que asumimos ¨¦xito si no hay error de red
             status.innerText = '\u00A1Propuesta enviada! \uD83E\uDD8B';
             status.style.display = 'block';
-            status.style.color = '#ffcc80';
             form.reset();
-            
+   
             // Recargar tabla
             setTimeout(() => {
                 const iframe = document.querySelector('iframe');
