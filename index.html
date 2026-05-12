@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuestro Rinc&oacute;n de Amigas</title>
+    
+    <style>
+        :root {
+            --fuego-oscuro: #2c0703;
+            --fuego-medio: #d9430d;
+            --fuego-claro: #ff9d00;
+            --texto-crema: #fff2e6;
+        }
+
+        body {
+            /* Recuperamos el degradado original m&aacute;s oscuro y profundo */
+            background: linear-gradient(135deg, #2c0703, #4a0e0e);
+            color: var(--texto-crema);
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .jumping-butterfly {
+            display: inline-block;
+            animation: butterfly-jump 2s ease-in-out infinite;
+            filter: drop-shadow(0 0 5px var(--fuego-claro));
+            margin-left: 10px;
+        }
+
+        @keyframes butterfly-jump {
+            0%, 100% { transform: translateY(0) scale(1) rotate(0deg); }
+            50% { transform: translateY(-15px) scale(1.2) rotate(10deg); }
+        }
+
+        .butterfly {
+            position: fixed;
+            font-size: 40px;
+            z-index: 100;
+            pointer-events: none;
+            filter: drop-shadow(0 0 8px var(--fuego-claro));
+            user-select: none;
+        }
+
+        @keyframes fly-path-1 {
+            0% { transform: translate(-10vw, 20vh) rotate(0deg); }
+            25% { transform: translate(30vw, 10vh) rotate(20deg); }
+            50% { transform: translate(60vw, 40vh) rotate(-10deg); }
+            75% { transform: translate(90vw, 20vh) rotate(15deg); }
+            100% { transform: translate(110vw, 50vh) rotate(0deg); }
+        }
+
+        @keyframes fly-path-2 {
+            0% { transform: translate(110vw, 80vh) scaleX(-1) rotate(0deg); }
+            50% { transform: translate(50vw, 60vh) scaleX(-1) rotate(-20deg); }
+            100% { transform: translate(-10vw, 70vh) scaleX(-1) rotate(0deg); }
+        }
+
+        .b1 { animation: fly-path-1 18s infinite linear; }
+        .b2 { animation: fly-path-2 22s infinite linear; }
+
+        .container {
+            max-width: 500px;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            border: 2px solid var(--fuego-medio);
+            border-radius: 25px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            backdrop-filter: blur(5px);
+            position: relative;
+            z-index: 10;
+            box-sizing: border-box;
+        }
+
+      
+        .header-image-container {
+            width: 100%;
+            height: 220px; /* Altura fija para mantener consistencia */
+            overflow: hidden;
+            border-radius: 20px;
+            margin: 0 auto 20px auto; /* Centrado del bloque en el contenedor */
+            border: ;
+            background-color: ;
+            /* Asegura que el contenido interno est¨¦ centrado */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+
+          .header-image {
+            width: ;
+            height: 100%;
+            object-fit: cover; /* Llena el espacio sin deformarse */
+            object-position: center center; /* Centra el foco de la foto horizontal y verticalmente */
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .header-image:hover {
+            transform: scale(1.03);
+        }
+
+        h1, h2 { 
+            color: var(--fuego-claro); 
+            text-align: center; 
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .links-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .link-card {
+            display: flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--fuego-oscuro);
+            padding: 15px;
+            border-radius: 15px;
+            text-decoration: none;
+            color: var(--texto-crema);
+            transition: all 0.3s ease;
+        }
+
+        .link-card:hover {
+            background: rgba(217, 67, 13, 0.2);
+            border-color: var(--fuego-claro);
+            transform: translateY(-3px);
+        }
+
+        .link-icon { font-size: 30px; margin-right: 15px; }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            border-radius: 12px;
+            border: 1px solid var(--fuego-medio);
+            background: #fff2e6;
+            color: #2c0703;
+            box-sizing: border-box;
+            font-size: 16px;
+            margin-bottom: 15px;
+            outline: none;
+        }
+
+        button {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(to right, var(--fuego-oscuro), var(--fuego-medio));
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-weight: bold;
+            font-size: 18px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .table-frame {
+            width: 100%;
+            height: 350px;
+            margin-top: 25px;
+            border: 2px solid var(--fuego-claro);
+            border-radius: 15px;
+            background: white;
+            overflow: hidden;
+        }
+
+        iframe { width: 100%; height: 100%; border: none; }
+        
+        #status { text-align: center; margin-top: 15px; display: none; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="butterfly b1">&#129419;</div>
+<div class="butterfly b2">&#129419;</div>
+
+<div class="container">
+    <!-- IMAGEN DE CABECERA -->
+    <div class="header-image-container">
+        <img src="emausSAIII.png" alt="Icono Grupo" class="header-image" >
+    </div>
+
+    <h1>Nuestro Rinc&oacute;n de Servicio<span class="jumping-butterfly">&#129419;</span></h1>
+    
+    <!-- ENLACES -->
+    <div class="links-container">
+        <a href="https://open.spotify.com/playlist/4pNYXBXTVa8wdpIRvByRt4?si=yFOzEcPbRcqJ1xOSxatsfA&pi=sXp-nvegSOegc
+ " target="_blank" class="link-card">
+            <div class="link-icon" style="color: #1DB954;">&#9835;</div>
+            <div class="link-text">
+                <b>Nuestra M&uacute;sica</b><br>
+                <span style="font-size: 12px; opacity: 0.8;">Playlist en Spotify</span>
+            </div>
+        </a>
+        <!-- ENLACES Futuros
+	   <a href="#" target="_blank" class="link-card">
+            <div class="link-icon">&#127760;</div>
+            <div class="link-text">
+                <b>Web del Grupo</b><br>
+                <span style="font-size: 12px; opacity: 0.8;">Nuestra p&aacute;gina principal</span>
+            </div>
+        </a> -->
+    </div>
+
+    <hr style="border: 0; border-top: 1px solid var(--fuego-oscuro); margin: 20px 0;">
+
+    <!-- FORMULARIO -->
+    <form id="encuestaForm">
+        <input type="text" id="nombre" placeholder="&iquest;C&oacute;mo te llam&aacute;s?" required>
+        <input type="text" id="opcion" placeholder="&iquest;Qu&eacute; plan propon&eacute;s?" required>
+        <input type="text" id="comentario" placeholder="Alg&uacute;n detalle extra...">
+        <button type="submit" id="btnEnviar">Enviar a la Planilla</button>
+    </form>
+
+    <div id="status"></div>
+
+    <h2>Propuestas</h2>
+    <div class="table-frame">
+        <!-- REEMPLAZAR CON TU LINK DE PUBLICAR EN LA WEB -->
+       <iframe src="https://docs.google.com/spreadsheets/d/e/2PACX-1vQJPFJ972sbng2MsW_SpIKGqUHXDwlC7Qh2SOLoLVs13fbDibHTLGBY2WQc3X8gVFN5HP17lgLO__F3/pubhtml?gid=1419208119&amp;single=true&amp;widget=true&amp;headers=false"></iframe>
+    </div>
+</div>
+
+<script>
+    const APP_URL = 'https://script.google.com/macros/s/AKfycbxKhr5HKbP3tnFR1f_v8ISLOTS6-b_tPEPzvCubYanyCXSYMgbukkgKVXZNAoPoxQD-/exec';
+
+    const form = document.getElementById('encuestaForm');
+    const btn = document.getElementById('btnEnviar');
+    const status = document.getElementById('status');
+
+    form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        
+        btn.disabled = true;
+        btn.innerText = 'Guardando...';
+
+        const datos = {
+            nombre: document.getElementById('nombre').value,
+            opcion: document.getElementById('opcion').value,
+            comentario: document.getElementById('comentario').value
+        };
+
+
+
+        try {
+            await fetch(APP_URL, {
+                method: 'POST',
+                mode: 'no-cors', 
+				headers: {
+                'Content-Type': 'text/plain' // Google Apps Script prefiere esto en modo no-cors
+            },
+                body: JSON.stringify(datos)
+            });
+
+            status.innerText = '\u00A1Propuesta enviada! \uD83E\uDD8B';
+            status.style.display = 'block';
+            status.style.color = '#ffcc80';
+            form.reset();
+            
+            // Recargar tabla
+            setTimeout(() => {
+                const iframe = document.querySelector('iframe');
+                const src = iframe.src;
+                iframe.src = '';
+                iframe.src = src;
+                status.style.display = 'none';
+            }, 3000);
+
+        } catch (error) {
+            status.innerText = 'Error al conectar.';
+            status.style.display = 'block';
+            status.style.color = '#ff4444';
+        } finally {
+            btn.disabled = false;
+            btn.innerText = 'Enviar a la Planilla';
+        }
+    });
+</script>
+
+</body>
+</html>
